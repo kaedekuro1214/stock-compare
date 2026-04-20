@@ -42,13 +42,13 @@ export default function StockSearch({
   };
 
   useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
+    const handleOutside = (e: PointerEvent | MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    document.addEventListener("pointerdown", handleOutside);
+    return () => document.removeEventListener("pointerdown", handleOutside);
   }, []);
 
   return (
@@ -58,33 +58,35 @@ export default function StockSearch({
         value={query}
         onChange={(e) => handleChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-4 py-3 bg-card border border-card-border rounded-lg
-                   text-foreground placeholder:text-muted
+        className="w-full px-3 py-2.5 bg-card border border-card-border rounded-lg
+                   text-foreground placeholder:text-muted text-sm
                    focus:outline-none focus:border-accent transition"
       />
       {loading && (
-        <div className="absolute right-3 top-3.5 text-muted text-sm">...</div>
+        <div className="absolute right-3 top-2.5 text-muted text-sm">...</div>
       )}
       {open && results.length > 0 && (
         <ul
           className="absolute z-50 w-full mt-1 bg-card border border-card-border
-                     rounded-lg shadow-xl max-h-80 overflow-y-auto"
+                     rounded-lg shadow-xl max-h-64 overflow-y-auto"
         >
           {results.map((stock) => (
             <li key={stock.symbol}>
               <button
+                type="button"
                 onClick={() => {
                   onSelect(stock);
                   setQuery("");
                   setResults([]);
                   setOpen(false);
                 }}
-                className="w-full px-4 py-3 text-left hover:bg-accent/10 transition
+                className="w-full px-3 py-2.5 text-left hover:bg-accent/10
+                           active:bg-accent/20 transition
                            flex items-center justify-between gap-2"
               >
-                <div>
-                  <span className="font-medium">{stock.name}</span>
-                  <span className="text-muted text-sm ml-2">
+                <div className="min-w-0">
+                  <span className="font-medium text-sm">{stock.name}</span>
+                  <span className="text-muted text-xs ml-1.5">
                     {stock.symbol.replace(".T", "")}
                   </span>
                 </div>

@@ -59,7 +59,7 @@ export default function GenreManager({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div className="flex gap-2">
         <input
           type="text"
@@ -67,28 +67,29 @@ export default function GenreManager({
           onChange={(e) => setNewName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && createGenre()}
           placeholder="新しいジャンル名（例: 光通信系）"
-          className="flex-1 px-4 py-2.5 bg-card border border-card-border rounded-lg
-                     text-foreground placeholder:text-muted
-                     focus:outline-none focus:border-accent transition text-sm"
+          className="flex-1 min-w-0 px-3 py-2.5 bg-card border border-card-border rounded-lg
+                     text-foreground placeholder:text-muted text-sm
+                     focus:outline-none focus:border-accent transition"
         />
         <button
+          type="button"
           onClick={createGenre}
           disabled={creating || !newName.trim()}
-          className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-white
-                     rounded-lg font-medium text-sm transition
-                     disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+          className="px-4 py-2.5 bg-accent hover:bg-accent-hover active:bg-accent-hover
+                     text-white rounded-lg font-medium text-sm transition shrink-0
+                     disabled:opacity-40 disabled:cursor-not-allowed"
         >
           作成
         </button>
       </div>
 
       {genres.length === 0 && (
-        <p className="text-muted text-sm text-center py-8">
+        <p className="text-muted text-sm text-center py-6">
           ジャンルを作成して銘柄を追加しましょう
         </p>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {genres.map((genre) => {
           const isSelected = selectedGenreId === genre.id;
           return (
@@ -100,45 +101,51 @@ export default function GenreManager({
                   : "border-card-border bg-card"
               }`}
             >
-              <div className="flex items-center justify-between px-4 py-3">
+              <div className="flex items-center justify-between px-3 py-2.5">
                 <button
+                  type="button"
                   onClick={() => onSelect(genre)}
-                  className="font-medium text-left flex-1 hover:text-accent transition"
+                  className="font-medium text-left flex-1 min-w-0
+                             hover:text-accent active:text-accent transition text-sm"
                 >
                   {genre.name}
-                  <span className="text-muted text-xs ml-2">
+                  <span className="text-muted text-xs ml-1.5">
                     ({genre.stocks.length}銘柄)
                   </span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => deleteGenre(genre.id)}
-                  className="text-muted hover:text-negative text-sm transition px-2"
+                  className="text-muted hover:text-negative active:text-negative
+                             text-xs transition px-2 py-1 shrink-0"
                 >
                   削除
                 </button>
               </div>
 
-              <div className="px-4 pb-3">
+              <div className="px-3 pb-2.5">
                 <StockSearch
                   onSelect={(stock) => addStock(genre.id, stock)}
                   placeholder="銘柄を追加..."
                 />
 
                 {genre.stocks.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3">
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {genre.stocks.map((stock) => (
                       <span
                         key={stock.symbol}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5
-                                   bg-background rounded-full text-sm border border-card-border"
+                        className="inline-flex items-center gap-1 px-2.5 py-1
+                                   bg-background rounded-full text-xs border border-card-border"
                       >
                         <span className="font-medium">{stock.name}</span>
-                        <span className="text-muted text-xs">
+                        <span className="text-muted">
                           {stock.symbol.replace(".T", "")}
                         </span>
                         <button
+                          type="button"
                           onClick={() => removeStock(genre.id, stock.symbol)}
-                          className="text-muted hover:text-negative ml-1 transition"
+                          className="text-muted hover:text-negative active:text-negative
+                                     ml-0.5 transition text-sm leading-none"
                         >
                           ×
                         </button>
